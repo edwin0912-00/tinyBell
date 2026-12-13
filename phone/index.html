@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tinyBell</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>tinyBell</h1>
+    <span id="state" class="state">...</span>
+  </header>
+  <main>
+    <button class="big" data-cmd="ring">Дзвінок</button>
+    <button class="big" data-cmd="lock">Блок</button>
+    <button class="big" data-cmd="unlock">Зняти блок</button>
+    <button class="big" data-cmd="message">Повідомлення</button>
+    <button class="big" data-cmd="blockInternet">Блок інтернету</button>
+    <button class="big" data-cmd="exportHistory">Історія</button>
+    <div class="row">
+      <label>Яскравість <input type="range" id="brightness" min="0" max="100" value="60"></label>
+      <label>Гучність <input type="range" id="volume" min="0" max="100" value="50"></label>
+    </div>
+    <section id="presets"></section>
+    <section id="intercom">
+      <h2>Рація</h2>
+      <button class="big" id="call" data-ic="call">Подзвонити</button>
+      <button class="big ptt" id="ptt" hidden>Тримай — говори</button>
+      <button class="big" id="hang" data-ic="hangUp" hidden>Відбій</button>
+      <span id="icstate" class="state"></span>
+    </section>
+    <h2>Журнал</h2>
+    <pre id="log"></pre>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; --gap: 12px; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.4 -apple-system, system-ui, sans-serif; padding: 16px; }
+header { display: flex; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 22px; font-weight: 500; margin: 0; }
+.state { opacity: 0.7; font-size: 15px; }
+main { display: grid; gap: var(--gap); margin-top: 16px; }
+.big { padding: 20px; font-size: 19px; border: 0; border-radius: 14px; background: #2b6; color: #fff; }
+.big[data-cmd="unlock"] { background: #789; }
+.big[data-cmd="blockInternet"], .big[data-cmd="lock"] { background: #c53; }
+.row { display: grid; gap: var(--gap); }
+.row label { display: grid; gap: 4px; font-size: 14px; opacity: 0.8; }
+h2 { font-size: 16px; font-weight: 500; margin: 8px 0 0; }
+pre { background: rgba(127,127,127,0.1); padding: 10px; border-radius: 10px; min-height: 60px; overflow: auto; font-size: 13px; }
+#intercom { display: grid; gap: var(--gap); }
+.big#call { background: #58c; }
+.big.ptt { background: #37a; touch-action: none; user-select: none; -webkit-user-select: none; }
+.big.ptt.on { background: #d22; box-shadow: 0 0 0 3px #d22 inset; }
+.big#hang { background: #889; }
