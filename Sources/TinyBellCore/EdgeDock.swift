@@ -27,8 +27,10 @@ public enum EdgeDock {
 /// intercepts launching nor closes any applications.
 public enum BrowserReminderRule {
     private static let known = ["com.apple.safari", "com.google.chrome", "org.mozilla.firefox", "com.microsoft.edgemac", "com.brave.browser", "com.vivaldi.vivaldi", "com.operasoftware.opera", "org.chromium.chromium", "company.thebrowser.browser", "com.duckduckgo.macos.browser", "app.zen-browser.zen", "org.mozilla.focus", "net.waterfox.waterfox", "com.torproject.torbrowser"]
-    public static func matches(bundleID: String?, registeredBrowsers: Set<String> = []) -> Bool {
-        guard let id = bundleID?.lowercased(), !id.isEmpty, !id.hasPrefix("dev.tinydolbo") else { return false }
+    public static func matches(bundleID: String?, registeredBrowsers: Set<String> = [],
+                                excludedBundleIDs: Set<String> = []) -> Bool {
+        guard let id = bundleID?.lowercased(), !id.isEmpty,
+              !excludedBundleIDs.contains(where: { $0.lowercased() == id }) else { return false }
         return known.contains { id == $0 || id.hasPrefix($0 + ".") } || registeredBrowsers.contains(id)
     }
 }

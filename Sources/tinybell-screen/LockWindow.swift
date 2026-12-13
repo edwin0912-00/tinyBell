@@ -29,7 +29,7 @@ final class LockOverlay: NSObject, NSTextViewDelegate {
     private var currentStyle: PerimeterStyle = .none
     private var currentReplyKey: String?
     private var studyAvailable = false
-    private var selectedRecipient: FamilyRecipient = .mama
+    private var selectedRecipient: FamilyRecipient = .parent1
     private var replyText = ""
     private var replyStatus = ""
     private var replyIsSending = false
@@ -278,19 +278,19 @@ final class LockOverlay: NSObject, NSTextViewDelegate {
         replyHeading.frame = NSRect(x: 16, y: 8, width: 220, height: 16)
         composer.addSubview(replyHeading)
 
-        let mama = FlatButton(title: "Мама", kind: selectedRecipient == .mama ? .primary : .card,
+        let parent1 = FlatButton(title: "Опікун 1", kind: selectedRecipient == .parent1 ? .primary : .card,
                               size: NSSize(width: 128, height: 34), fontSize: 13, weight: .semibold, cornerRadius: 11)
-        let edwin = FlatButton(title: "Едвін", kind: selectedRecipient == .edwin ? .primary : .card,
+        let parent2 = FlatButton(title: "Опікун 2", kind: selectedRecipient == .parent2 ? .primary : .card,
                                size: NSSize(width: 128, height: 34), fontSize: 13, weight: .semibold, cornerRadius: 11)
-        mama.identifier = NSUserInterfaceItemIdentifier("lock-overlay-recipient-mama")
-        edwin.identifier = NSUserInterfaceItemIdentifier("lock-overlay-recipient-edwin")
-        mama.frame = NSRect(x: 16, y: 28, width: 128, height: 34)
-        edwin.frame = NSRect(x: 152, y: 28, width: 128, height: 34)
-        mama.onTap = { [weak self] in self?.selectRecipient(.mama) }
-        edwin.onTap = { [weak self] in self?.selectRecipient(.edwin) }
-        composer.addSubview(mama)
-        composer.addSubview(edwin)
-        recipientButtonPairs.append((mama, edwin))
+        parent1.identifier = NSUserInterfaceItemIdentifier("lock-overlay-recipient-parent1")
+        parent2.identifier = NSUserInterfaceItemIdentifier("lock-overlay-recipient-parent2")
+        parent1.frame = NSRect(x: 16, y: 28, width: 128, height: 34)
+        parent2.frame = NSRect(x: 152, y: 28, width: 128, height: 34)
+        parent1.onTap = { [weak self] in self?.selectRecipient(.parent1) }
+        parent2.onTap = { [weak self] in self?.selectRecipient(.parent2) }
+        composer.addSubview(parent1)
+        composer.addSubview(parent2)
+        recipientButtonPairs.append((parent1, parent2))
 
         let textScroll = NSScrollView(frame: NSRect(x: 16, y: 70, width: max(1, width - 32), height: 72))
         textScroll.borderType = .noBorder
@@ -339,7 +339,7 @@ final class LockOverlay: NSObject, NSTextViewDelegate {
         utilityRow.distribution = .gravityAreas
         utilityRow.spacing = 12
         utilityRow.translatesAutoresizingMaskIntoConstraints = false
-        let family = FlatButton(title: "Написати Мамі / Едвіну", kind: .card,
+        let family = FlatButton(title: "Написати Опікуну 1 / Опікуну 2", kind: .card,
                                 size: NSSize(width: 260, height: utilityHeight), fontSize: 14,
                                 weight: .semibold, cornerRadius: 14)
         family.onTap = { [weak self] in self?.onOpenMessages?() }
@@ -417,9 +417,9 @@ final class LockOverlay: NSObject, NSTextViewDelegate {
     }
 
     private func updateRecipientAppearance() {
-        for (mama, edwin) in recipientButtonPairs {
-            mama.setSelectedAppearance(selectedRecipient == .mama)
-            edwin.setSelectedAppearance(selectedRecipient == .edwin)
+        for (parent1, parent2) in recipientButtonPairs {
+            parent1.setSelectedAppearance(selectedRecipient == .parent1)
+            parent2.setSelectedAppearance(selectedRecipient == .parent2)
         }
     }
 
@@ -489,7 +489,7 @@ final class LockOverlay: NSObject, NSTextViewDelegate {
     }
 
     private func resetReplyComposer() {
-        selectedRecipient = .mama
+        selectedRecipient = .parent1
         replyText = ""
         replyStatus = ""
         replyIsSending = false

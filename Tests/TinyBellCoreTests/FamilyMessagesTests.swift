@@ -12,12 +12,12 @@ final class FamilyMessageStoreTests: XCTestCase {
     }
 
     func testRecipientLabelsAndRawValuesAreStable() {
-        XCTAssertEqual(FamilyRecipient.mama.rawValue, "mama")
-        XCTAssertEqual(FamilyRecipient.mama.addressLabel, "Мамі")
-        XCTAssertEqual(FamilyRecipient.mama.displayName, "Мама")
-        XCTAssertEqual(FamilyRecipient.edwin.rawValue, "edwin")
-        XCTAssertEqual(FamilyRecipient.edwin.addressLabel, "Едвіну")
-        XCTAssertEqual(FamilyRecipient.edwin.displayName, "Едвін")
+        XCTAssertEqual(FamilyRecipient.parent1.rawValue, "parent1")
+        XCTAssertEqual(FamilyRecipient.parent1.addressLabel, "Опікуну 1")
+        XCTAssertEqual(FamilyRecipient.parent1.displayName, "Опікун 1")
+        XCTAssertEqual(FamilyRecipient.parent2.rawValue, "parent2")
+        XCTAssertEqual(FamilyRecipient.parent2.addressLabel, "Опікуну 2")
+        XCTAssertEqual(FamilyRecipient.parent2.displayName, "Опікун 2")
     }
 
     func testPendingMessageAndDraftSurviveRestart() throws {
@@ -25,38 +25,38 @@ final class FamilyMessageStoreTests: XCTestCase {
         defer { removeStore(at: url) }
         let date = Date(timeIntervalSince1970: 1_800_000_000)
         var store = try FamilyMessageStore(fileURL: url)
-        try store.saveDraft("Я вдома", for: .mama, at: date)
-        try store.saveDraft("Окремий чернетковий текст", for: .edwin, at: date)
-        let queued = try store.enqueue(id: "out-1", recipient: .mama, text: "Я вдома", at: date)
+        try store.saveDraft("Я вдома", for: .parent1, at: date)
+        try store.saveDraft("Окремий чернетковий текст", for: .parent2, at: date)
+        let queued = try store.enqueue(id: "out-1", recipient: .parent1, text: "Я вдома", at: date)
 
         XCTAssertEqual(queued.direction, .outgoing)
         XCTAssertEqual(queued.status, .pending)
-        XCTAssertNil(store.draft(for: .mama), "successful local queueing clears the sent draft")
-        XCTAssertEqual(store.draft(for: .edwin)?.text, "Окремий чернетковий текст")
+        XCTAssertNil(store.draft(for: .parent1), "successful local queueing clears the sent draft")
+        XCTAssertEqual(store.draft(for: .parent2)?.text, "Окремий чернетковий текст")
 
         let restarted = try FamilyMessageStore(fileURL: url)
-        XCTAssertEqual(restarted.messages(for: .mama), [queued])
-        XCTAssertEqual(restarted.messages(for: .mama).first?.status.displayLabel,
+        XCTAssertEqual(restarted.messages(for: .parent1), [queued])
+        XCTAssertEqual(restarted.messages(for: .parent1).first?.status.displayLabel,
                        "Збережено на Маку · очікує на доставку")
-        XCTAssertEqual(restarted.draft(for: .edwin)?.text, "Окремий чернетковий текст")
+        XCTAssertEqual(restarted.draft(for: .parent2)?.text, "Окремий чернетковий текст")
     }
 
     func testIncomingMessageIsUnreadUntilReadAndDuplicateDeliveryPreservesRead() throws {
         let url = newURL()
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url)
-        let received = try store.receive(id: "in-1", recipient: .edwin, text: "Як справи?",
+        let received = try store.receive(id: "in-1", recipient: .parent2, text: "Як справи?",
                                          at: Date(timeIntervalSince1970: 1_800_000_001))
         XCTAssertEqual(received.direction, .incoming)
         XCTAssertEqual(received.status, .deliveredToMac)
 
         let read = try store.markRead(id: "in-1")
         XCTAssertEqual(read.status, .read)
-        XCTAssertEqual(try store.receive(id: "in-1", recipient: .edwin, text: "Як справи?"), read)
+        XCTAssertEqual(try store.receive(id: "in-1", recipient: .parent2, text: "Як справи?"), read)
 
         let restarted = try FamilyMessageStore(fileURL: url)
-        XCTAssertEqual(restarted.messages(for: .edwin).first?.status, .read)
-        XCTAssertEqual(restarted.messages(for: .edwin).first?.status.displayLabel,
+        XCTAssertEqual(restarted.messages(for: .parent2).first?.status, .read)
+        XCTAssertEqual(restarted.messages(for: .parent2).first?.status.displayLabel,
                        "Прочитано в tinyBell")
     }
 
@@ -64,7 +64,7 @@ final class FamilyMessageStoreTests: XCTestCase {
         let url = newURL()
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url)
-        _ = try store.enqueue(id: "out-1", recipient: .mama, text: "Привіт")
+        _ = try store.enqueue(id: "out-1", recipient: .parent1, text: "Привіт")
         XCTAssertEqual(try store.markFailed(id: "out-1").status, .failed)
         XCTAssertEqual(try store.retry(id: "out-1").status, .pending)
         XCTAssertEqual(try store.markDeliveredToTelegram(id: "out-1").status, .deliveredToTelegram)
@@ -78,14 +78,14 @@ final class FamilyMessageStoreTests: XCTestCase {
         let url = newURL()
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url)
-        let first = try store.enqueue(id: "same", recipient: .mama, text: "Тут")
-        XCTAssertEqual(try store.enqueue(id: "same", recipient: .mama, text: "Тут"), first)
+        let first = try store.enqueue(id: "same", recipient: .parent1, text: "Тут")
+        XCTAssertEqual(try store.enqueue(id: "same", recipient: .parent1, text: "Тут"), first)
         XCTAssertEqual(store.allMessages.count, 1)
 
-        XCTAssertThrowsError(try store.enqueue(id: "same", recipient: .mama, text: "Інший текст")) { error in
+        XCTAssertThrowsError(try store.enqueue(id: "same", recipient: .parent1, text: "Інший текст")) { error in
             XCTAssertEqual(error as? FamilyMessageStoreError, .duplicateID)
         }
-        XCTAssertThrowsError(try store.receive(id: "same", recipient: .mama, text: "Тут")) { error in
+        XCTAssertThrowsError(try store.receive(id: "same", recipient: .parent1, text: "Тут")) { error in
             XCTAssertEqual(error as? FamilyMessageStoreError, .duplicateID)
         }
         XCTAssertEqual(store.allMessages, [first])
@@ -95,11 +95,11 @@ final class FamilyMessageStoreTests: XCTestCase {
         let url = newURL()
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url)
-        _ = try store.enqueue(id: "mama-1", recipient: .mama, text: "Тільки мамі")
-        _ = try store.enqueue(id: "edwin-1", recipient: .edwin, text: "Тільки Едвіну")
+        _ = try store.enqueue(id: "parent1-1", recipient: .parent1, text: "Тільки опікуну 1")
+        _ = try store.enqueue(id: "parent2-1", recipient: .parent2, text: "Тільки Опікуну 2")
 
-        XCTAssertEqual(store.messages(for: .mama).map(\.text), ["Тільки мамі"])
-        XCTAssertEqual(store.messages(for: .edwin).map(\.text), ["Тільки Едвіну"])
+        XCTAssertEqual(store.messages(for: .parent1).map(\.text), ["Тільки опікуну 1"])
+        XCTAssertEqual(store.messages(for: .parent2).map(\.text), ["Тільки Опікуну 2"])
         XCTAssertEqual(store.allMessages.count, 2)
     }
 
@@ -107,8 +107,8 @@ final class FamilyMessageStoreTests: XCTestCase {
         let url = newURL()
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url)
-        _ = try store.enqueue(id: "out-1", recipient: .mama, text: "Привіт")
-        _ = try store.receive(id: "in-1", recipient: .edwin, text: "Відповідь")
+        _ = try store.enqueue(id: "out-1", recipient: .parent1, text: "Привіт")
+        _ = try store.receive(id: "in-1", recipient: .parent2, text: "Відповідь")
 
         XCTAssertThrowsError(try store.markRead(id: "out-1")) { error in
             XCTAssertEqual(error as? FamilyMessageStoreError, .wrongDirection)
@@ -116,8 +116,8 @@ final class FamilyMessageStoreTests: XCTestCase {
         XCTAssertThrowsError(try store.markDeliveredToTelegram(id: "in-1")) { error in
             XCTAssertEqual(error as? FamilyMessageStoreError, .wrongDirection)
         }
-        XCTAssertEqual(store.messages(for: .mama).first?.status, .pending)
-        XCTAssertEqual(store.messages(for: .edwin).first?.status, .deliveredToMac)
+        XCTAssertEqual(store.messages(for: .parent1).first?.status, .pending)
+        XCTAssertEqual(store.messages(for: .parent2).first?.status, .deliveredToMac)
     }
 
     func testTextValidationUsesCharacterLimitAndRejectsBlankMessages() throws {
@@ -125,13 +125,13 @@ final class FamilyMessageStoreTests: XCTestCase {
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url)
         let atLimit = String(repeating: "я", count: FamilyMessageStore.maxTextCharacters)
-        XCTAssertEqual(try store.enqueue(id: "max", recipient: .mama, text: atLimit).text.count, 2_000)
-        XCTAssertThrowsError(try store.enqueue(id: "too-long", recipient: .mama,
+        XCTAssertEqual(try store.enqueue(id: "max", recipient: .parent1, text: atLimit).text.count, 2_000)
+        XCTAssertThrowsError(try store.enqueue(id: "too-long", recipient: .parent1,
                                                 text: atLimit + "я")) { error in
             XCTAssertEqual(error as? FamilyMessageStoreError,
                            .textTooLong(limit: FamilyMessageStore.maxTextCharacters))
         }
-        XCTAssertThrowsError(try store.enqueue(id: "blank", recipient: .mama, text: " \n\t ")) { error in
+        XCTAssertThrowsError(try store.enqueue(id: "blank", recipient: .parent1, text: " \n\t ")) { error in
             XCTAssertEqual(error as? FamilyMessageStoreError, .blankText)
         }
         XCTAssertEqual(store.allMessages.count, 1)
@@ -142,14 +142,14 @@ final class FamilyMessageStoreTests: XCTestCase {
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url, maxMessagesPerRecipient: 10)
         let start = Date(timeIntervalSince1970: 1_800_000_000)
-        let pending = try store.enqueue(id: "pending", recipient: .mama, text: "Чекає",
+        let pending = try store.enqueue(id: "pending", recipient: .parent1, text: "Чекає",
                                         at: start)
-        let settled = try store.enqueue(id: "settled", recipient: .mama, text: "Старе доставлене",
+        let settled = try store.enqueue(id: "settled", recipient: .parent1, text: "Старе доставлене",
                                         at: start.addingTimeInterval(1))
         _ = try store.markDeliveredToTelegram(id: settled.id)
-        let unread = try store.receive(id: "unread", recipient: .edwin, text: "Нова відповідь",
+        let unread = try store.receive(id: "unread", recipient: .parent2, text: "Нова відповідь",
                                        at: start.addingTimeInterval(2))
-        let history = try store.enqueue(id: "history", recipient: .edwin,
+        let history = try store.enqueue(id: "history", recipient: .parent2,
                                         text: String(repeating: "x", count: 300),
                                         at: start.addingTimeInterval(3))
         _ = try store.markDeliveredToTelegram(id: history.id)
@@ -166,15 +166,15 @@ final class FamilyMessageStoreTests: XCTestCase {
         let url = newURL()
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url, maxMessagesPerRecipient: 1)
-        _ = try store.enqueue(id: "pending", recipient: .mama, text: "Не втрачати")
-        XCTAssertThrowsError(try store.enqueue(id: "blocked", recipient: .mama, text: "Черга повна")) { error in
-            XCTAssertEqual(error as? FamilyMessageStoreError, .storeFull(recipient: .mama))
+        _ = try store.enqueue(id: "pending", recipient: .parent1, text: "Не втрачати")
+        XCTAssertThrowsError(try store.enqueue(id: "blocked", recipient: .parent1, text: "Черга повна")) { error in
+            XCTAssertEqual(error as? FamilyMessageStoreError, .storeFull(recipient: .parent1))
         }
-        XCTAssertEqual(store.messages(for: .mama).map(\.id), ["pending"])
+        XCTAssertEqual(store.messages(for: .parent1).map(\.id), ["pending"])
 
         _ = try store.markDeliveredToTelegram(id: "pending")
-        _ = try store.enqueue(id: "next", recipient: .mama, text: "Нове")
-        XCTAssertEqual(store.messages(for: .mama).map(\.id), ["next"])
+        _ = try store.enqueue(id: "next", recipient: .parent1, text: "Нове")
+        XCTAssertEqual(store.messages(for: .parent1).map(\.id), ["next"])
     }
 
     func testFailedPersistenceLeavesInMemoryStateUnchanged() throws {
@@ -186,7 +186,7 @@ final class FamilyMessageStoreTests: XCTestCase {
         let url = root.appendingPathComponent("messages.json")
         var store = try FamilyMessageStore(fileURL: url)
 
-        XCTAssertThrowsError(try store.enqueue(id: "cannot-save", recipient: .mama, text: "Приватний текст")) { error in
+        XCTAssertThrowsError(try store.enqueue(id: "cannot-save", recipient: .parent1, text: "Приватний текст")) { error in
             XCTAssertEqual(error as? FamilyMessageStoreError, .storageFailure)
         }
         XCTAssertTrue(store.allMessages.isEmpty)
@@ -209,8 +209,8 @@ final class FamilyMessageStoreTests: XCTestCase {
         let url = newURL()
         defer { removeStore(at: url) }
         var store = try FamilyMessageStore(fileURL: url)
-        let outgoing = try store.enqueue(id: "out", recipient: .mama, text: "Привіт")
-        let incoming = try store.receive(id: "in", recipient: .edwin, text: "Привіт")
+        let outgoing = try store.enqueue(id: "out", recipient: .parent1, text: "Привіт")
+        let incoming = try store.receive(id: "in", recipient: .parent2, text: "Привіт")
 
         XCTAssertEqual(outgoing.status, .pending)
         XCTAssertEqual(incoming.status, .deliveredToMac)

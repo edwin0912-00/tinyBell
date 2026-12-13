@@ -800,7 +800,7 @@ extension RelayRules {
             let key = id + ":" + String(view.revision)
             guard last != key else { return nil }
             last = key
-            return Notice(kind: .studyReview, line: "📚 Є відповідь на навчальне завдання. Відкрийте приватний пульт «Завдання і тест» або попросіть Hector перевірити завдання.")
+            return Notice(kind: .studyReview, line: "📚 Є відповідь на навчальне завдання. Відкрийте приватний пульт «Завдання і тест» для перевірки.")
         }
     }
 

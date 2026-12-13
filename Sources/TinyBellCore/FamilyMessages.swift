@@ -2,22 +2,22 @@ import Foundation
 
 /// The two separate parent conversations supported by tinyBell.
 public enum FamilyRecipient: String, Codable, CaseIterable, Equatable, Hashable {
-    case mama
-    case edwin
+    case parent1
+    case parent2
 
     /// Label used when the child chooses a recipient.
     public var addressLabel: String {
         switch self {
-        case .mama: return "Мамі"
-        case .edwin: return "Едвіну"
+        case .parent1: return "Опікуну 1"
+        case .parent2: return "Опікуну 2"
         }
     }
 
     /// Name shown for this person in a conversation.
     public var displayName: String {
         switch self {
-        case .mama: return "Мама"
-        case .edwin: return "Едвін"
+        case .parent1: return "Опікун 1"
+        case .parent2: return "Опікун 2"
         }
     }
 }

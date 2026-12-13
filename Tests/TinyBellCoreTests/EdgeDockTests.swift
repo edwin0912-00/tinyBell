@@ -21,11 +21,13 @@ final class EdgeDockTests: XCTestCase {
         XCTAssertTrue(EdgeDock.shouldFold(collapsed: false, pointerInside: false, idleSeconds: 7))
         XCTAssertFalse(EdgeDock.shouldFold(collapsed: false, pointerInside: true, idleSeconds: 50))
     }
-    func testBrowserReminderRecognizesRegisteredBrowsersAndPreservesCinema() {
+    func testBrowserReminderRecognizesRegisteredBrowsersAndExcludesConfiguredCompanionApps() {
         XCTAssertTrue(BrowserReminderRule.matches(bundleID: "com.apple.Safari"))
         XCTAssertTrue(BrowserReminderRule.matches(bundleID: "com.google.Chrome.beta"))
         XCTAssertTrue(BrowserReminderRule.matches(bundleID: "other.browser", registeredBrowsers: ["other.browser"]))
-        XCTAssertFalse(BrowserReminderRule.matches(bundleID: "dev.tinydolbo.app", registeredBrowsers: ["dev.tinydolbo.app"]))
+        XCTAssertFalse(BrowserReminderRule.matches(bundleID: "com.example.media",
+                                                   registeredBrowsers: ["com.example.media"],
+                                                   excludedBundleIDs: ["COM.EXAMPLE.MEDIA"]))
         XCTAssertFalse(BrowserReminderRule.matches(bundleID: "com.apple.finder"))
     }
 }

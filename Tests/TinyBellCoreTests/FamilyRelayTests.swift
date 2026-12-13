@@ -77,7 +77,7 @@ final class FamilyRelayTests: XCTestCase {
     }
 
     func testLegacyStateAndCommandResponsesStripFamilyFieldsRecursively() throws {
-        let state = Array(#"{"locked":true,"familyMessages":[{"text":"private"}],"familyError":"private","familyDrafts":{"mama":"draft"},"nested":{"familyMessages":["also private"],"ok":1}}"#.utf8)
+        let state = Array(#"{"locked":true,"familyMessages":[{"text":"private"}],"familyError":"private","familyDrafts":{"parent1":"draft"},"nested":{"familyMessages":["also private"],"ok":1}}"#.utf8)
         for route in [RelayRules.APIRoute.state, .command] {
             let answer = RelayRules.apiAnswer(route: route, upstreamStatus: 200, body: state)
             let json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(answer.body)) as? [String: Any])

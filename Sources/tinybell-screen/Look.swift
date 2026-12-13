@@ -220,7 +220,7 @@ enum Overlays {
     static let tintLevel = level(-1)
     /// Confetti: above the kiosk, so it also shows over a lock.
     static let confettiLevel = level(1)
-    /// Red "Мама дивиться" banner: above everything.
+    /// Red "Опікун 1 дивиться" banner: above everything.
     static let bannerLevel = level(2)
 
     private static func level(_ offset: Int) -> NSWindow.Level {

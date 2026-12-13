@@ -9,6 +9,6 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>tinyBell: рація з батьками. Мікрофон працює лише поки ти тримаєш кнопку, на екрані горить червоний індикатор. Без запису.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>tinyBell показує тебе мамі під час відеодзвінка, лише коли ти сам натиснеш «Камера».</string>
+	<string>tinyBell показує тебе опікунам під час відеодзвінка, лише коли ти сам натиснеш «Камера».</string>
 </dict>
 </plist>

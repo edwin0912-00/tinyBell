@@ -116,7 +116,7 @@ final class StudyWindow: NSObject, NSWindowDelegate, WKNavigationDelegate, WKScr
                 <meta name="viewport" content="width=device-width,initial-scale=1">
                 <body style="font:18px -apple-system,sans-serif;background:#f4f0e5;color:#25382f;padding:32px">
                 <h1>Навчальний текст поки недоступний</h1>
-                <p>Попроси Маму або Едвіна допомогти перевірити tinyBell.</p>
+                <p>Попроси Опікуна 1 або Опікуна 2 допомогти перевірити tinyBell.</p>
                 <button id="family" style="font:inherit;padding:12px 18px">Потрібна допомога?</button>
                 <script>
                 document.getElementById('family').addEventListener('click',function(){

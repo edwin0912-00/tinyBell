@@ -63,8 +63,8 @@ final class OverlayStateTests: XCTestCase {
     }
     func testMessageShowsAndChildCanDismiss() {
         var s = OverlayState()
-        XCTAssertTrue(s.apply(.message(text: "Call mom")))
-        XCTAssertEqual(s.screen, .message(text: "Call mom"))
+        XCTAssertTrue(s.apply(.message(text: "Ask an adult")))
+        XCTAssertEqual(s.screen, .message(text: "Ask an adult"))
         XCTAssertTrue(s.childDismiss())
         XCTAssertEqual(s.screen, .hidden)
     }
@@ -94,9 +94,9 @@ final class OverlayStateTests: XCTestCase {
     }
     func testSyncLockLeavesMessageAlone() {
         var s = OverlayState()
-        s.apply(.message(text: "Call mom"))
+        s.apply(.message(text: "Ask an adult"))
         XCTAssertFalse(s.syncLock(from: DeviceState(locked: false)))
-        XCTAssertEqual(s.screen, .message(text: "Call mom"))
+        XCTAssertEqual(s.screen, .message(text: "Ask an adult"))
     }
 }
 

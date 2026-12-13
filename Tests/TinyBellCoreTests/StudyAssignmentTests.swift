@@ -13,7 +13,7 @@ final class StudyAssignmentTests: XCTestCase {
                         requiresWritten: Bool = false, requiresReview: Bool = false,
                         questions: [StudyQuestion]? = nil, minimumCorrect: Int = 1) -> StudyAssignmentSpec {
         StudyAssignmentSpec(id: id, title: "Fractions", body: "Read the example and answer the question.",
-                            recipient: .mama, requiresWritten: requiresWritten,
+                            recipient: .parent1, requiresWritten: requiresWritten,
                             requiresReview: requiresReview, gateEntertainment: gate,
                             questions: questions ?? [StudyQuestion(id: "q1", text: "One half is?",
                                                                   options: ["1/2", "1/3"], correctIndex: 0)],

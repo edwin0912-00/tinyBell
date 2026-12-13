@@ -191,7 +191,7 @@ final class DeviceDaemon {
             }
         case .screenshot:
             // The old picture goes first, so /shot never answers with a stale one while
-            // the screen shows its "Мама дивиться" banner and takes the new one.
+            // the screen shows its "Опікун 1 дивиться" banner and takes the new one.
             unlink(shotPath)
             locked { events.append(.screenshot) }
         case .playVoice:
@@ -294,7 +294,7 @@ final class DeviceDaemon {
             guard let ask = nextState.ask else { return }
             nextState.ask = nil
             guard approve else {
-                nextEvents.append(.message(text: "Мама: ні"))
+                nextEvents.append(.message(text: "Опікун 1: ні"))
                 return
             }
             let extraSeconds = Double(ask.minutes) * 60
@@ -308,7 +308,7 @@ final class DeviceDaemon {
                 next.timerText = next.timerText ?? Self.timerLockText
                 next.timerLock = nil
             }
-            nextEvents.append(.message(text: "Мама: так, +\(ask.minutes) хв"))
+            nextEvents.append(.message(text: "Опікун 1: так, +\(ask.minutes) хв"))
         default:
             return
         }
@@ -648,8 +648,8 @@ final class DeviceDaemon {
 
     func studyParentView() -> StudyParentView? { studyStore?.parentView() }
 
-    /// The existing service publishes only a minimal, short-lived readiness
-    /// record for TinyDolbo. This is not an OS access-control mechanism.
+    /// The service publishes only a minimal, short-lived readiness record for
+    /// an optional companion media app. This is not an OS access-control mechanism.
     private func publishRoutineAccessLocked(at now: Date = Date()) {
         let (manuallyLocked, seen) = locked { (state.locked || state.policyError != nil, routineScreenSeen) }
         let age = seen.map { now.timeIntervalSince1970 - $0 } ?? Double.infinity

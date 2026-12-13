@@ -3,7 +3,7 @@ import AppKit
 import TinyBellCore
 
 /// The child's card: a small floating card in the bottom-right corner with the
-/// "Подзвонити мамі" button and the task list. It never blocks work: it does not
+/// "Подзвонити опікуну" button and the task list. It never blocks work: it does not
 /// take focus, can be dragged away, and folds down to a small chip.
 ///
 /// The call button only asks the intercom to ring the parent (see
@@ -26,7 +26,7 @@ final class ChildPanel: NSObject, NSWindowDelegate {
     var onCall: (() -> Void)?
     var onRoutine: (() -> Void)?
     var onStudy: (() -> Void)?
-    var onOpenCinema: (() -> Void)?
+    var onOpenMediaApp: (() -> Void)?
     var onTaskDone: ((Int) -> Void)?
 
     static let width: CGFloat = 288
@@ -201,7 +201,7 @@ final class ChildPanel: NSObject, NSWindowDelegate {
             let enabled: Bool
             switch call {
             case .ready:
-                label = "Подзвонити мамі"
+                label = "Подзвонити опікуну"
                 enabled = true
             case .busy:
                 label = "Розмова триває"
@@ -240,12 +240,16 @@ final class ChildPanel: NSObject, NSWindowDelegate {
             }
             if browserReminder {
                 y += 10
-                let reminder = NSTextField(wrappingLabelWithString: "Відео дивись у дитячому tinyDolbo. Браузер для школи можна використовувати за домовленістю з батьками.")
+                let reminder = NSTextField(wrappingLabelWithString: "Відео дивись у медіазастосунку, погодженому з дорослими. Браузер для навчання використовуй за домовленістю з ними.")
                 reminder.textColor = Look.muted; reminder.font = Look.font(12, .medium)
                 reminder.frame = NSRect(x: pad, y: y, width: width - 2 * pad, height: 56); root.addSubview(reminder); y += 60
-                let cinema = FlatButton(title: "Відкрити tinyDolbo", kind: .card, size: NSSize(width: width - 2 * pad, height: 38), fontSize: 13)
-                cinema.frame = NSRect(x: pad, y: y, width: width - 2 * pad, height: 38); cinema.onTap = { [weak self] in self?.onOpenCinema?() }
-                root.addSubview(cinema); y += 38
+                if onOpenMediaApp != nil {
+                    let mediaApp = FlatButton(title: "Відкрити медіазастосунок", kind: .card,
+                                              size: NSSize(width: width - 2 * pad, height: 38), fontSize: 13)
+                    mediaApp.frame = NSRect(x: pad, y: y, width: width - 2 * pad, height: 38)
+                    mediaApp.onTap = { [weak self] in self?.onOpenMediaApp?() }
+                    root.addSubview(mediaApp); y += 38
+                }
             }
 
             if !items.isEmpty {

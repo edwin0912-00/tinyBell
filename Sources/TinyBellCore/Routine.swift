@@ -229,7 +229,7 @@ public struct RoutineBook: Codable, Equatable {
     }
 }
 
-/// Minimal local contract for TinyDolbo. No task history, identifiers or tokens.
+/// Minimal local contract for an optional companion media app. No task history, identifiers or tokens.
 public struct RoutineAccessStatus: Codable, Equatable {
     public var schema = 1
     public var allowed: Bool

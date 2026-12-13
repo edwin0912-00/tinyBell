@@ -8,7 +8,7 @@ import TinyBellCore
 //
 // v2 (docs/features-v2.md) adds, all of it visible to the child: spoken text,
 // voice notes, confetti, the night tint, the countdown pill, the child's card
-// (call mom, tasks), quick replies, a screenshot that announces itself with a
+// (call an adult, tasks), quick replies, a screenshot that announces itself with a
 // red banner first, and the front app / app-time report.
 //
 // No keystroke logging. The only microphone use is the walkie-talkie: the mic
@@ -59,9 +59,14 @@ final class ScreenAgent: NSObject, NSApplicationDelegate {
 
     /// The last snapshot the daemon gave, for the pill and the card.
     private var latest: DeviceState?
+    private var companionMediaBundleIdentifier: String? {
+        guard let value = ProcessInfo.processInfo.environment["TINYBELL_COMPANION_MEDIA_BUNDLE_ID"]?
+            .trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else { return nil }
+        return value
+    }
     /// `state.ringSound` from the last snapshot: the clip a ring plays.
     private var ringSoundName: String?
-    /// Relay link and parent presence, for the "call mom" button.
+    /// Relay link and adult presence, for the call button.
     private var linkUp = false
     private var parentOnline: Bool?
 
@@ -156,7 +161,7 @@ final class ScreenAgent: NSObject, NSApplicationDelegate {
             guard let self = self else { return }
             // Only rings the parent. The mic stays shut until a live call and
             // the child's own push-to-talk.
-            log("child calls mom: \(self.intercom.requestCall() ? "ringing" : "not started")")
+            log("child requests an adult call: \(self.intercom.requestCall() ? "ringing" : "not started")")
         }
         childPanel.onTaskDone = { [weak self] index in
             log("task \(index) done")
@@ -167,9 +172,11 @@ final class ScreenAgent: NSObject, NSApplicationDelegate {
         overlay.onOpenStudy = { [weak self] in self?.studyWindow.show() }
         childPanel.onRoutine = { [weak self] in self?.routineWindow.show() }
         childPanel.onStudy = { [weak self] in self?.studyWindow.show() }
-        childPanel.onOpenCinema = {
-            if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "dev.tinydolbo.app") {
-                NSWorkspace.shared.open(url)
+        if let bundleIdentifier = companionMediaBundleIdentifier {
+            childPanel.onOpenMediaApp = {
+                if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleIdentifier) {
+                    NSWorkspace.shared.open(url)
+                }
             }
         }
         routineWindow.onFamily = { [weak self] in self?.familyPanel.open() }
@@ -446,7 +453,9 @@ final class ScreenAgent: NSObject, NSApplicationDelegate {
         if #available(macOS 12.0, *), let url = URL(string: "https://example.invalid/") {
             registered = Set(NSWorkspace.shared.urlsForApplications(toOpen: url).compactMap { Bundle(url: $0)?.bundleIdentifier?.lowercased() })
         }
-        guard BrowserReminderRule.matches(bundleID: app.bundleIdentifier, registeredBrowsers: registered) else { return }
+        let excludedBundleIDs = Set([companionMediaBundleIdentifier?.lowercased()].compactMap { $0 })
+        guard BrowserReminderRule.matches(bundleID: app.bundleIdentifier, registeredBrowsers: registered,
+                                          excludedBundleIDs: excludedBundleIDs) else { return }
         lastBrowserReminder = Date()
         childPanel.showBrowserReminder()
     }
@@ -454,7 +463,7 @@ final class ScreenAgent: NSObject, NSApplicationDelegate {
     private func callState() -> ChildPanel.Call {
         if !intercom.isIdle { return .busy }
         if !linkUp { return .unavailable("Немає зв'язку") }
-        if parentOnline == false { return .unavailable("Мама не в мережі") }
+        if parentOnline == false { return .unavailable("Опікун не в мережі") }
         if !intercom.canRequestCall { return .unavailable("Зачекай хвилинку") }
         return .ready
     }

@@ -3,7 +3,7 @@ import AppKit
 import CoreGraphics
 import ImageIO
 
-/// "Мама дивиться": a screenshot the child sees coming.
+/// "Опікун 1 дивиться": a screenshot the child sees coming.
 ///
 /// The order is the rule, and it lives in this one class:
 ///   1. `run()` puts a red banner on EVERY screen and starts a 3 s clock.
@@ -110,7 +110,7 @@ final class ScreenshotFlow {
         let content = NSView(frame: NSRect(origin: .zero, size: frame.size))
         content.wantsLayer = true
         content.layer?.backgroundColor = Look.alert.cgColor
-        let text = Look.label("Мама дивиться", size: 30, weight: .bold)
+        let text = Look.label("Опікун 1 дивиться", size: 30, weight: .bold)
         text.alignment = .center
         text.frame = NSRect(x: 0, y: (bannerHeight - 38) / 2, width: frame.width, height: 38)
         text.autoresizingMask = [.width]   // stays centred if the screen changes size

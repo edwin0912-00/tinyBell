@@ -11,7 +11,7 @@ final class CountdownPill {
 
     static let size = NSSize(width: 244, height: 44)
     static let askLabel = "Ще 15 хв?"
-    static let waitingLabel = "Чекаю маму"
+    static let waitingLabel = "Чекаю опікуна 1"
 
     private let panel = FloatingPanel(size: CountdownPill.size)
     private let clock = Look.label("00:00", size: 20, weight: .semibold)

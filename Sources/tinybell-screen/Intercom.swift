@@ -114,7 +114,7 @@ final class IntercomOverlay {
     func receive(_ signal: IntercomSignal) {
         switch signal {
         case .talk(let on):
-            // The parent's push-to-talk. It only shows "Мама говорить". Applying
+            // The parent's push-to-talk. It only shows "Опікун 1 говорить". Applying
             // it to the session would let a remote message open the child's mic.
             guard session.state == .live else { return }
             parentTalking = on
@@ -142,7 +142,7 @@ final class IntercomOverlay {
 
     // MARK: outbound (child action -> relay)
 
-    /// The child taps "Подзвонити мамі". This only RINGS the parent: it sends
+    /// The child taps "Подзвонити опікуну 1". This only RINGS the parent: it sends
     /// `request(from: child)` and shows the "calling" panel, which has no
     /// accept and no push-to-talk. The call goes live only when the parent's
     /// `accept` arrives (receive() honours it only in `ringing(from: child)`),
@@ -493,9 +493,9 @@ final class IntercomOverlay {
 
         let headline: String
         switch mode {
-        case .ringing: headline = "Мама дзвонить"
-        case .calling: headline = "Дзвоню мамі"
-        case .live:    headline = "На зв'язку з мамою"
+        case .ringing: headline = "Опікун 1 дзвонить"
+        case .calling: headline = "Дзвоню опікуну 1"
+        case .live:    headline = "На зв'язку з опікуном 1"
         }
         let title = label(headline, size: 30, color: .white)
         title.frame = NSRect(x: 0, y: size.height - 86, width: size.width, height: 40)
@@ -536,7 +536,7 @@ final class IntercomOverlay {
             // "Прийняти" stays as it is and keeps the camera off. "Прийняти з камерою"
             // is the child's separate, deliberate choice. Both are hidden until the
             // parent marks the call (layoutPanel).
-            let hint = label("Мама хоче відеодзвінок", size: 18, color: NSColor(calibratedWhite: 1, alpha: 0.6))
+            let hint = label("Опікун 1 хоче відеодзвінок", size: 18, color: NSColor(calibratedWhite: 1, alpha: 0.6))
             hint.alignment = .center
             hint.isHidden = true
             card.addSubview(hint)
@@ -551,7 +551,7 @@ final class IntercomOverlay {
         case .calling:
             // The child is calling the parent. There is no accept here: the call
             // goes live only when the parent's accept arrives over the relay.
-            let wait = label("Чекаю, поки мама відповість", size: 18, color: NSColor(calibratedWhite: 1, alpha: 0.6))
+            let wait = label("Чекаю на відповідь опікуна 1", size: 18, color: NSColor(calibratedWhite: 1, alpha: 0.6))
             wait.frame = NSRect(x: 0, y: size.height - 130, width: size.width, height: 26)
             wait.alignment = .center
             card.addSubview(wait)
@@ -562,8 +562,8 @@ final class IntercomOverlay {
             cancel.frame = NSRect(x: (size.width - 200) / 2, y: 36, width: 200, height: 76)
             card.addSubview(cancel)
         case .live:
-            // "Мама говорить": shown while the parent holds their push-to-talk.
-            let pl = label("Мама говорить", size: 20, color: NSColor(calibratedRed: 0.4, green: 0.85, blue: 0.55, alpha: 1))
+            // "Опікун 1 говорить": shown while the parent holds their push-to-talk.
+            let pl = label("Опікун 1 говорить", size: 20, color: NSColor(calibratedRed: 0.4, green: 0.85, blue: 0.55, alpha: 1))
             pl.frame = NSRect(x: 0, y: 176, width: size.width, height: 28)
             pl.alignment = .center
             pl.isHidden = true
@@ -574,7 +574,7 @@ final class IntercomOverlay {
             // parent's picture (or a waiting line), and the child's own small
             // picture over its corner while the child's camera is on.
             let remote = RemoteVideoView(frame: NSRect(x: 50, y: 212, width: 360, height: 270),
-                                         waiting: "Мама ще не ввімкнула камеру")
+                                         waiting: "Камера опікуна 1 ще вимкнена")
             remote.isHidden = true
             card.addSubview(remote)
             remoteView = remote

@@ -4,7 +4,7 @@ Send a reminder to the family Mac, ring it from a phone, or check whether a rout
 
 <p align="center"><img src="demo/phone.png" width="270" alt="Phone controls for a reminder, brightness, volume and an intercom call"></p>
 
-The [phone controls](phone) are shown with a simulated device. The client needs a compatible home service for commands. The Swift package includes the rules and the processes that apply them. [See the 232-test run](demo/test-output.png).
+The Ukrainian phone controls are shown with a simulated device state. The client needs a compatible home service for commands. The Swift package includes the rules and the processes that apply them. `swift test` passes 232 tests across 13 test files and 37 suites in `TinyBellCore`; the tests do not exercise the three executable targets.
 
 ## When to use it
 
@@ -31,6 +31,8 @@ swift test
 ```
 
 This source distribution includes the three executable targets and excludes deployment secrets, real family settings and device records. Building the package does not install a daemon. The Swift targets use Foundation, AppKit and other Apple system frameworks.
+
+Family-message wire IDs are `parent1` and `parent2`. Archives from earlier personal builds need a private mapping to these IDs before import; this public package does not include that mapping. To add an optional companion media app, set `TINYBELL_COMPANION_MEDIA_BUNDLE_ID` for `tinybell-screen`; no companion app is bundled or assumed by default.
 
 ## Privacy and permissions
 

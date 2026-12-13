@@ -48,8 +48,8 @@ final class FamilyPanel: NSObject, NSTextViewDelegate {
     private let unreadLabel = Look.label("", size: 12, weight: .semibold, color: Look.amber)
     private let closeButton = FlatButton(title: "×", kind: .quiet, size: NSSize(width: 32, height: 32),
                                          fontSize: 23, weight: .regular, cornerRadius: 16)
-    private var mamaButton: FlatButton!
-    private var edwinButton: FlatButton!
+    private var parent1Button: FlatButton!
+    private var parent2Button: FlatButton!
     private let messagesScroll = NSScrollView(frame: NSRect(x: 14, y: 128, width: 372, height: 270))
     private let composerScroll = NSScrollView(frame: NSRect(x: 14, y: 473, width: 372, height: 66))
     private let composer = FamilyComposeTextView(frame: NSRect(x: 0, y: 0, width: 356, height: 56))
@@ -62,7 +62,7 @@ final class FamilyPanel: NSObject, NSTextViewDelegate {
                                            size: NSSize(width: 180, height: 36),
                                            fontSize: 13, weight: .semibold, cornerRadius: 12)
 
-    private var selectedRecipient: FamilyRecipient = .mama
+    private var selectedRecipient: FamilyRecipient = .parent1
     private var connection: Connection = .unknown
     private var serviceProblem: String?
     private var pendingCount = 0
@@ -73,7 +73,7 @@ final class FamilyPanel: NSObject, NSTextViewDelegate {
     private var lastContact: Date?
     private var messages: [FamilyMessage] = []
     private var messageFingerprint: [String] = []
-    private var drafts: [String: String] = ["mama": "", "edwin": ""]
+    private var drafts: [String: String] = ["parent1": "", "parent2": ""]
     private var locallyEditedDrafts: Set<String> = []
     private var draftWorkItem: DispatchWorkItem?
     private var call: Call = .unavailable("Немає зв’язку")
@@ -94,8 +94,8 @@ final class FamilyPanel: NSObject, NSTextViewDelegate {
 
     var isOpen: Bool { panel.isVisible }
 
-    /// Apply the latest authoritative state. `drafts` is keyed by `mama` and
-    /// `edwin`, matching the daemon's private per-recipient draft map.
+    /// Apply the latest authoritative state. `drafts` is keyed by `parent1` and
+    /// `parent2`, matching the daemon's private per-recipient draft map.
     func update(connection: Connection,
                 pendingCount: Int,
                 unreadCount: Int,
@@ -119,7 +119,7 @@ final class FamilyPanel: NSObject, NSTextViewDelegate {
         self.askPending = askPending
 
         if let incomingDrafts = incomingDrafts {
-            for recipientKey in ["mama", "edwin"] {
+            for recipientKey in ["parent1", "parent2"] {
                 let serverText = incomingDrafts[recipientKey] ?? ""
                 if locallyEditedDrafts.contains(recipientKey) {
                     if drafts[recipientKey] == serverText {
@@ -284,24 +284,24 @@ final class FamilyPanel: NSObject, NSTextViewDelegate {
     }
 
     private func buildRecipientButtons(in tabs: NSView) {
-        mamaButton = FlatButton(title: "Мамі", kind: selectedRecipient == .mama ? .primary : .card,
+        parent1Button = FlatButton(title: "Опікуну 1", kind: selectedRecipient == .parent1 ? .primary : .card,
                                 size: NSSize(width: 180, height: 38), fontSize: 14, weight: .semibold,
                                 cornerRadius: 12)
-        mamaButton.frame = NSRect(x: 0, y: 0, width: 180, height: 38)
-        mamaButton.onTap = { [weak self] in self?.select(.mama) }
-        tabs.addSubview(mamaButton)
+        parent1Button.frame = NSRect(x: 0, y: 0, width: 180, height: 38)
+        parent1Button.onTap = { [weak self] in self?.select(.parent1) }
+        tabs.addSubview(parent1Button)
 
-        edwinButton = FlatButton(title: "Едвіну", kind: selectedRecipient == .edwin ? .primary : .card,
+        parent2Button = FlatButton(title: "Опікуну 2", kind: selectedRecipient == .parent2 ? .primary : .card,
                                  size: NSSize(width: 180, height: 38), fontSize: 14, weight: .semibold,
                                  cornerRadius: 12)
-        edwinButton.frame = NSRect(x: 192, y: 0, width: 180, height: 38)
-        edwinButton.onTap = { [weak self] in self?.select(.edwin) }
-        tabs.addSubview(edwinButton)
+        parent2Button.frame = NSRect(x: 192, y: 0, width: 180, height: 38)
+        parent2Button.onTap = { [weak self] in self?.select(.parent2) }
+        tabs.addSubview(parent2Button)
     }
 
     private func refreshRecipientButtons() {
-        mamaButton?.removeFromSuperview()
-        edwinButton?.removeFromSuperview()
+        parent1Button?.removeFromSuperview()
+        parent2Button?.removeFromSuperview()
         guard let tabs = rootView.subviews.first(where: {
             $0.identifier == NSUserInterfaceItemIdentifier("family-recipient-tabs")
         }) else { return }
@@ -388,7 +388,7 @@ final class FamilyPanel: NSObject, NSTextViewDelegate {
     private func refreshActions() {
         switch call {
         case .ready:
-            callButton.title = "Подзвонити Мамі"
+            callButton.title = "Подзвонити Опікуну 1"
             callButton.isEnabled = true
         case .busy:
             callButton.title = "Розмова триває"
@@ -560,8 +560,8 @@ final class FamilyPanel: NSObject, NSTextViewDelegate {
 
     private static func key(for recipient: FamilyRecipient) -> String {
         switch recipient {
-        case .mama: return "mama"
-        case .edwin: return "edwin"
+        case .parent1: return "parent1"
+        case .parent2: return "parent2"
         }
     }
 
