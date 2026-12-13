@@ -35,3 +35,7 @@ This source distribution includes the three executable targets and excludes depl
 ## Privacy and permissions
 
 Use only on devices you administer with the knowledge and consent of the people using them. The daemon can change network settings, lock a session and read browsing history. Screen, microphone and camera functionality requires reviewing device permissions. Keep the service on a trusted network. Inspect the [daemon entry point](Sources/tinybelld/main.swift) before configuring it. This release has not been tested on another household’s devices.
+
+## Authorship and rights
+
+Original project code by [Edwin Novak](https://github.com/edwin0912-00). Publication grants no additional license to reuse, modify or redistribute this work. Existing licenses, contributor rights and third-party notices remain in effect.
