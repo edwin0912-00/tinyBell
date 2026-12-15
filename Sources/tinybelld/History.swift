@@ -3,8 +3,8 @@ import SQLite3
 
 // Disclosed browser-history export (docs/features-v2.md, "Scope update"). Like
 // Apple Screen Time and Google Family Link: the agent is visible, the child
-// knows it is installed, and the owner approved this on 2026-10-30. The daemon
-// serves the result to the parent's phone as JSON (GET /history, token).
+// knows it is installed. The daemon serves the result to the parent's phone as
+// JSON (GET /history, token).
 //
 // Reads, as root, the history databases of the child's browsers:
 //   Chromium family  <home>/Library/Application Support/<vendor>/<profile>/History

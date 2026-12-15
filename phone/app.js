@@ -1,5 +1,5 @@
 // tinyBell phone UI. Token comes from the link fragment (#token=...).
-// Scaffold: wires buttons to POST /cmd and polls GET /state. Server lands in Task 9.
+// Scaffold: wires buttons to POST /cmd and polls GET /state.
 const token = new URLSearchParams(location.hash.slice(1)).get("token") || "";
 const api = (path, opts = {}) =>
   fetch(path, { ...opts, headers: { "X-TinyBell-Token": token, ...(opts.headers || {}) } });
@@ -43,9 +43,9 @@ async function poll() {
 setInterval(poll, 5000);
 poll();
 
-// --- Рація (walkie-talkie). Hold-to-talk. Control frames go to the relay via
-// the phone server at /intercom; the server forwards to the home server (relay wiring
-// in Task 9/10). Audio stream rides its own transport, verified on-device.
+// --- Рація (walkie-talkie). Hold-to-talk. Control frames currently post to
+// /intercom (not yet wired to tinybell-relay's /ws endpoint). Audio stream
+// rides its own transport.
 const ic = { call: document.getElementById("call"), ptt: document.getElementById("ptt"),
              hang: document.getElementById("hang"), state: document.getElementById("icstate") };
 let icLive = false;

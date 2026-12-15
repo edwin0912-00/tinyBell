@@ -6,9 +6,8 @@ public enum PerimeterStyle: String, Codable, Equatable, CaseIterable {
     case none, rainbow, chase, neon, ants, fire, sparkle
 }
 
-/// A named situation the overlay shows. Each theme owns one perimeter style
-/// (the map the owner approved on 2026-10-31). A preset sets the theme; the
-/// screen reads it from the device snapshot.
+/// A named situation the overlay shows. Each theme owns one perimeter style.
+/// A preset sets the theme; the screen reads it from the device snapshot.
 public enum Theme: String, Codable, Equatable, CaseIterable {
     case plain, bedtime, dinner, message, read, stop, ring, unlock
 

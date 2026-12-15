@@ -6,7 +6,7 @@ import PackageDescription
 // TinyBellCore stays pure Foundation so it builds and tests on any host.
 let package = Package(
     name: "tinybell",
-    // Target Mac runs 13.7.2 (owner, 2026-10-31); 10.15 brings
+    // macOS 10.15 brings
     // URLSessionWebSocketTask and Network.framework WebSockets.
     platforms: [.macOS(.v10_15)],
     targets: [

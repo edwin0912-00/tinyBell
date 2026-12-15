@@ -874,7 +874,7 @@ final class DaemonWatchTests: XCTestCase {
 
 final class TelegramBridgeTests: XCTestCase {
     func testTheCommandLineIsTheOneTheRealBridgeTakes() {
-        // Read from the real bridge on home server (2026-10-31): `bridge.py send --instance <name> --text <text>`.
+        // Expected Telegram bridge CLI invocation: `bridge.py send --instance <name> --text <text>`.
         XCTAssertEqual(RelayRules.pythonPath, "/usr/bin/python3")
         XCTAssertEqual(RelayRules.telegramInstance, "exampleBot")
         XCTAssertEqual(RelayRules.bridgeArguments(bridge: "/Users/example/claude-tg-bridge/bridge.py", line: "Дитина просить ще 15 хв"),

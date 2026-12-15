@@ -53,7 +53,7 @@ if args.count >= 5 {                       // 5: daemon only, 6: daemon and the 
 }
 // Relay.swift builds the PageServer, so the settings travel by a static set before start().
 PageServer.phoneAPI = PhoneAPI(relayToken: token, daemon: daemon)
-// Owner's choice (2026-11-04): TINYBELL_NO_KEY=1 lets the phone page and the parent walkie-talkie in
+// TINYBELL_NO_KEY=1 lets the phone page and the parent walkie-talkie in
 // without the relay token. The child's Mac (child role, /agent/*) still needs its own token.
 PageServer.noKey = ProcessInfo.processInfo.environment["TINYBELL_NO_KEY"] == "1"
 if PageServer.noKey { FileHandle.standardError.write(Data("tinybell-relay: no key for the phone (TINYBELL_NO_KEY=1)\n".utf8)) }

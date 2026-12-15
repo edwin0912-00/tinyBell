@@ -7,7 +7,7 @@ import Foundation
 //
 // Why the WebSocket handshake and framing live here and not in
 // NWProtocolWebSocket: its server-side request handler exposes only the
-// subprotocols and the non-standard headers (measured 2026-10-31: Host,
+// subprotocols and the non-standard headers (Host,
 // Origin, Cookie, custom ones). It never exposes the request target, so
 // `?role=...&token=...` cannot be read through it. The relay therefore reads
 // the HTTP Upgrade request itself and frames messages with RFC 6455 code.
